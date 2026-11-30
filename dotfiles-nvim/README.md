@@ -41,6 +41,8 @@ nvim
   - `gopls`;
   - `rust-analyzer`;
   - `lua-language-server`;
+  - `jdtls`;
+- Lombok по пути `~/.local/bin/lombok.jar` для поддержки генерируемых методов в Java LSP;
 - Clippy для проверки Rust-кода (устанавливается командой `rustup component add clippy`);
 - `rustfmt` для форматирования Rust-кода (устанавливается командой `rustup component add rustfmt`).
 
@@ -58,6 +60,7 @@ nvim
 ├── after/
 │   └── ftplugin/               # Настройки отступов по типам файлов
 │       ├── go.lua
+│       ├── java.lua
 │       ├── markdown.lua
 │       ├── python.lua
 │       ├── rust.lua
@@ -81,6 +84,7 @@ nvim
     └── lsp/
         ├── init.lua            # Общие настройки LSP и диагностика
         ├── gopls.lua           # Go
+        ├── jdtls.lua           # Java
         ├── lua_ls.lua          # Lua
         └── rust_analyzer.lua   # Rust
 ```
@@ -104,7 +108,7 @@ nvim
 | Тип файла | Отступ | Символ отступа |
 | --- | --- | --- |
 | Go | 4 | Таб |
-| Python, Rust, XML | 4 | Пробелы |
+| Java, Python, Rust, XML | 4 | Пробелы |
 | Markdown, YAML | 2 | Пробелы |
 | Остальные | 2 | Пробелы |
 
@@ -141,6 +145,7 @@ nvim
 - `html`;
 - `xml`;
 - `markdown`;
+- `java`.
 
 Подсветка Tree-sitter включается для буферов, для которых доступен подходящий парсер.
 
@@ -217,8 +222,11 @@ Go- и Rust-файлы автоматически форматируются п�
 | Сервер | Типы файлов | Маркеры корня проекта |
 | --- | --- | --- |
 | `gopls` | `go`, `gomod`, `gowork`, `gotmpl` | `go.work`, `go.mod`, `.git` |
+| `jdtls` | `java` | `mvnw`, `gradlew`, `pom.xml`, `build.gradle`, `build.gradle.kts`, `settings.gradle`, `settings.gradle.kts`, `.git` |
 | `rust_analyzer` | `rust` | `Cargo.toml`, `rust-project.json`, `.git` |
 | `lua_ls` | `lua` | `.luarc.json`, `.luarc.jsonc`, `.luacheckrc`, `.stylua.toml`, `stylua.toml`, `selene.toml`, `selene.yml`, `.git` |
+
+Для Java `jdtls` запускается с Lombok в роли Java-агента (`--jvm-arg=-javaagent:~/.local/bin/lombok.jar`), поэтому генерируемые Lombok методы доступны языковому серверу. Отдельный workspace для проекта автоматически создаёт launcher JDTLS.
 
 Для `lua_ls` отключены телеметрия и проверка сторонних библиотек, а `vim` объявлен глобальной переменной.
 

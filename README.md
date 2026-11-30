@@ -13,7 +13,9 @@
 - Language servers installed separately and available in `PATH`:
   - `gopls`;
   - `rust-analyzer`;
-  - `lua-language-server`.
+  - `lua-language-server`;
+  - `jdtls`.
+- Lombok at `~/.local/bin/lombok.jar` for Java LSP support.
 - Clippy for checking Rust code (`rustup component add clippy`).
 - `rustfmt` for formatting Rust code (`rustup component add rustfmt`).
 

@@ -44,4 +44,5 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 require("lsp.gopls")
 require("lsp.rust_analyzer")
 require("lsp.lua_ls")
+require("lsp.jdtls")
 

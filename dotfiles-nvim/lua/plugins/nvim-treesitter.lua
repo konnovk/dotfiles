@@ -14,7 +14,10 @@ require("nvim-treesitter").install({
   "lua",
   "html",
   "xml",
-  "markdown"
+  "markdown",
+  "sql",
+  "dockerfile",
+  "java"
 })
 
 vim.api.nvim_create_autocmd("FileType", {
