@@ -3,15 +3,32 @@ vim.pack.add({
   "https://github.com/nvim-lualine/lualine.nvim",
 })
 
+local spinner_frames = { "⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏" }
+
 local function lsp_clients()
-  local clients = vim.lsp.get_clients({ bufnr = 0 })
+  local clients = vim.lsp.get_clients({ bufnr = 0, _uninitialized = true })
+  if #clients == 0 then
+    return ""
+  end
+
   local names = {}
+  local loading = false
 
   for _, client in ipairs(clients) do
     table.insert(names, client.name)
+    loading = loading or not client.initialized
   end
 
-  return table.concat(names, ", ")
+  local icon
+  if loading then
+    local frame = math.floor(vim.uv.hrtime() / 100000000) % #spinner_frames + 1
+    icon = spinner_frames[frame]
+  else
+    icon = require("nvim-web-devicons").get_icon_by_filetype(vim.bo.filetype, { default = false })
+      or "󰒋"
+  end
+
+  return icon .. " " .. table.concat(names, ", ")
 end
 
 require("lualine").setup({
@@ -21,6 +38,7 @@ require("lualine").setup({
     icons_enabled = true,
     component_separators = { left = "│", right = "│" },
     section_separators = { left = "", right = "" },
+    refresh = { statusline = 100 },
     disabled_filetypes = {
       statusline = { "NvimTree" },
     },
@@ -46,7 +64,7 @@ require("lualine").setup({
       },
     },
     lualine_x = {
-      { lsp_clients, icon = "" },
+      lsp_clients,
       "encoding",
       "filetype",
     },
