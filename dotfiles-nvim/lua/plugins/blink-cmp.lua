@@ -48,6 +48,11 @@ require("blink.cmp").setup({
     documentation = {
       auto_show = true,
       auto_show_delay_ms = 300,
+      window = {
+        max_width = 60,
+        max_height = 15,
+        border = "rounded",
+      },
     },
     list = {
       selection = {

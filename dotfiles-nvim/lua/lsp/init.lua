@@ -25,8 +25,21 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end,
 })
 
+local diagnostic_icons = {
+  [vim.diagnostic.severity.ERROR] = vim.fn.nr2char(0xF057),
+  [vim.diagnostic.severity.WARN] = vim.fn.nr2char(0xF071),
+  [vim.diagnostic.severity.INFO] = vim.fn.nr2char(0xF05A),
+  [vim.diagnostic.severity.HINT] = vim.fn.nr2char(0xF059),
+}
+
 vim.diagnostic.config({
-  virtual_text = true,
+  virtual_text = false,
+  virtual_lines = {
+    format = function(diagnostic)
+      return string.format("%s %s", diagnostic_icons[diagnostic.severity], diagnostic.message)
+    end,
+  },
+  signs = { text = diagnostic_icons },
 })
 
 vim.api.nvim_create_autocmd("BufWritePre", {
