@@ -1,11 +1,13 @@
 -- blink.cmp: автодополнение из LSP, сниппетов, путей и открытых буферов.
 -- LuaSnip раскрывает шаблоны, friendly-snippets предоставляет готовую коллекцию.
 -- Горячие клавиши:
---   <C-n> / <C-p> — следующий/предыдущий вариант
---   <C-y>         — подтвердить выбор
---   <C-e>         — закрыть меню
---   <C-space>     — открыть меню или документацию
---   <Tab> / <S-Tab> — перейти к следующему/предыдущему месту вставки в сниппете
+--   <Down> / <Up>   — следующий/предыдущий вариант
+--   <Enter>         — подтвердить выбор
+--   <C-n> / <C-p>   — следующий/предыдущий вариант
+--   <C-y>           — подтвердить выбор
+--   <C-e>           — закрыть меню
+--   <C-space>       — открыть меню или документацию
+--   <Tab> / <S-Tab> — отключены
 vim.pack.add({
   {
     src = "https://github.com/Saghen/blink.cmp",
@@ -30,7 +32,14 @@ luasnip.add_snippets("go", {
 })
 
 require("blink.cmp").setup({
-  keymap = { preset = "default" },
+  keymap = {
+    preset = "default",
+    ["<Down>"] = { "select_next", "fallback" },
+    ["<Up>"] = { "select_prev", "fallback" },
+    ["<CR>"] = { "accept", "fallback" },
+    ["<Tab>"] = false,
+    ["<S-Tab>"] = false,
+  },
   snippets = { preset = "luasnip" },
   sources = {
     default = { "lsp", "path", "snippets", "buffer" },
