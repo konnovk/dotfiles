@@ -7,6 +7,7 @@
 --   <C-y>           — подтвердить выбор
 --   <C-e>           — закрыть меню
 --   <C-space>       — открыть меню или документацию
+--   <leader>tc      — включить/выключить автодополнение (по умолчанию выключено)
 --   <Tab> / <S-Tab> — отключены
 vim.pack.add({
   {
@@ -31,7 +32,12 @@ luasnip.add_snippets("go", {
   luasnip.snippet("package", fmt("package {}", { luasnip.insert_node(1, "main") })),
 })
 
+local completion_enabled = false
+
 require("blink.cmp").setup({
+  enabled = function()
+    return completion_enabled
+  end,
   keymap = {
     preset = "default",
     ["<Down>"] = { "select_next", "fallback" },
@@ -63,6 +69,10 @@ require("blink.cmp").setup({
   },
   fuzzy = { implementation = "prefer_rust" },
 })
+
+vim.keymap.set("n", "<leader>tc", function()
+  completion_enabled = not completion_enabled
+end, { desc = "Toggle completion" })
 
 -- Одна общая настройка capabilities для языковых серверов.
 vim.lsp.config("*", {

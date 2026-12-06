@@ -1,6 +1,7 @@
 -- Общая конфигурация LSP: горячие клавиши, диагностика и подключение серверов.
 -- Пользовательские горячие клавиши:
---   gd       — перейти к определению (если сервер поддерживает эту возможность)
+--   gd           — перейти к определению (если сервер поддерживает эту возможность)
+--   <leader>td   — включить/выключить текст диагностики
 -- Стандартные горячие клавиши Neovim LSP:
 --   K        — показать документацию для символа под курсором
 --   grn      — переименовать символ
@@ -32,15 +33,25 @@ local diagnostic_icons = {
   [vim.diagnostic.severity.HINT] = vim.fn.nr2char(0xF059),
 }
 
+local diagnostic_virtual_lines = {
+  format = function(diagnostic)
+    return string.format("%s %s", diagnostic_icons[diagnostic.severity], diagnostic.message)
+  end,
+}
+local diagnostic_lines_enabled = false
+
 vim.diagnostic.config({
   virtual_text = false,
-  virtual_lines = {
-    format = function(diagnostic)
-      return string.format("%s %s", diagnostic_icons[diagnostic.severity], diagnostic.message)
-    end,
-  },
+  virtual_lines = false,
   signs = { text = diagnostic_icons },
 })
+
+vim.keymap.set("n", "<leader>td", function()
+  diagnostic_lines_enabled = not diagnostic_lines_enabled
+  vim.diagnostic.config({
+    virtual_lines = diagnostic_lines_enabled and diagnostic_virtual_lines or false,
+  })
+end, { desc = "Toggle diagnostic lines" })
 
 vim.api.nvim_create_autocmd("BufWritePre", {
   pattern = { "*.go", "*.rs" },
