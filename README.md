@@ -61,6 +61,21 @@ nvim
 
 On the first launch, `vim.pack` will automatically install the plugins.
 
+### Helix
+
+Back up the existing configuration, if present:
+
+```sh
+mv ~/.config/helix ~/.config/helix.backup-$(date +%Y%m%d-%H%M%S)
+```
+
+From the repository root, create a symbolic link to the submodule:
+
+```sh
+mkdir -p ~/.config
+ln -s "$(pwd)/dotfiles-helix" ~/.config/helix
+```
+
 ### Kitty
 
 Back up the existing configuration, if present:

@@ -1,0 +1,16 @@
+theme = "adwaita-dark"
+
+[editor]
+bufferline = "always"
+default-yank-register = "+"
+
+[editor.statusline]
+mode.normal = "normal"
+mode.insert = "insert"
+mode.select = "select"
+
+[editor.whitespace]
+
+[editor.whitespace.render]
+space = "all"
+tab = "all"
