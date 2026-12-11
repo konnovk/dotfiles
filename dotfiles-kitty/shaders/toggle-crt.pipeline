@@ -1,5 +1,0 @@
-startgroup
-shaders tft crt cursor-trail-motion-blur
-animation_toggle user:vhs_toggle
-animation_stop never
-endgroup
