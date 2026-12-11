@@ -1,8 +1,8 @@
 -- bufferline: отображает открытые буферы как вкладки в верхней части окна.
 -- Поддерживает переключение мышью и показывает диагностику LSP.
 -- Горячие клавиши:
---   <S-h>        — предыдущий буфер
---   <S-l>        — следующий буфер
+--   gp           — предыдущий буфер
+--   gn           — следующий буфер
 --   <leader>bd   — закрыть текущий буфер
 --   <leader>bo   — закрыть остальные буферы
 vim.pack.add({
@@ -34,11 +34,11 @@ require("bufferline").setup({
 })
 
 -- Переключение между вкладками
-vim.keymap.set("n", "<S-h>", "<cmd>BufferLineCyclePrev<cr>", {
+vim.keymap.set("n", "gp", "<cmd>BufferLineCyclePrev<cr>", {
   desc = "Previous buffer",
 })
 
-vim.keymap.set("n", "<S-l>", "<cmd>BufferLineCycleNext<cr>", {
+vim.keymap.set("n", "gn", "<cmd>BufferLineCycleNext<cr>", {
   desc = "Next buffer",
 })
 
