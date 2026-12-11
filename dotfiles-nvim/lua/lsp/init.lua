@@ -69,4 +69,5 @@ require("lsp.gopls")
 require("lsp.rust_analyzer")
 require("lsp.lua_ls")
 require("lsp.jdtls")
+require("lsp.kotlin_language_server")
 
