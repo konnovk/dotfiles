@@ -32,7 +32,7 @@ luasnip.add_snippets("go", {
   luasnip.snippet("package", fmt("package {}", { luasnip.insert_node(1, "main") })),
 })
 
-local completion_enabled = false
+local completion_enabled = true
 
 require("blink.cmp").setup({
   enabled = function()

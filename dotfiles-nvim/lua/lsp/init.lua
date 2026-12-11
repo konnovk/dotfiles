@@ -38,7 +38,7 @@ local diagnostic_virtual_lines = {
     return string.format("%s %s", diagnostic_icons[diagnostic.severity], diagnostic.message)
   end,
 }
-local diagnostic_lines_enabled = false
+local diagnostic_lines_enabled = true
 
 vim.diagnostic.config({
   virtual_text = false,
